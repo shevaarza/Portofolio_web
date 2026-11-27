@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0A1224",        // page background (deep navy)
-        panel: "#101B33",      // raised surfaces
-        line: "#1F2E4F",       // borders and rules
-        mist: "#E8EEFA",       // primary text
-        slate: "#9AA9C6",      // secondary text (AA on ink)
-        signal: "#4C8DFF",     // primary blue
-        glow: "#33D6EE",       // cyan accent, used sparingly
+        lav: "#EFF3FF",     // palette 1: page background
+        powder: "#C6DBEF",  // palette 2: borders, soft fills
+        sky: "#9ECAE1",     // palette 3: tags, secondary fills
+        steel: "#6BAED6",   // palette 4: accents, illustration
+        deep: "#08519C",    // derived (same blue family): buttons, links
+        navy: "#0B2A4A",    // derived: main text and dark surfaces
+        muted: "#3D5F80",   // derived: secondary text
       },
       fontFamily: {
         display: ['"Sora Variable"', "system-ui", "sans-serif"],
