@@ -12,7 +12,7 @@ export default function Footer() {
           <p className="font-display text-lg font-semibold text-white">{site.name}</p>
           <p className="text-sm">{site.role}</p>
         </div>
-        <ProfileLinks tone="dark" />
+        <ProfileLinks />
       </div>
     </footer>
   );
