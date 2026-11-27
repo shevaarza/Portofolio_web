@@ -1,0 +1,95 @@
+"""Initial, editable project content.
+
+Only facts supplied by the portfolio owner are used here. Evaluation results,
+contribution details and other unverified sections are intentionally left empty
+so they stay hidden on the site until real content is added in Django Admin.
+"""
+
+PROJECTS = [
+    {
+        "title": "WARASIN: Stress Level Classification",
+        "slug": "warasin-stress-level-classification",
+        "category": "ai_ml",
+        "short_description": "Questionnaire-based stress-level classification with a TensorFlow multilayer perceptron, integrated through a Flask backend.",
+        "description": "WARASIN is a capstone project that classifies stress levels from questionnaire answers. The model is a multilayer perceptron built with the TensorFlow Functional API and a softmax output layer. A Flask backend connects the model to the application.",
+        "technologies": ["Python", "TensorFlow", "Neural networks", "Flask"],
+        "status": "in_progress",
+        "implementation_status": [
+            {"label": "Model development", "state": "unverified", "note": "Update after confirming the final model."},
+            {"label": "API integration", "state": "unverified", "note": "Flask backend integration."},
+            {"label": "Deployment", "state": "unverified"},
+        ],
+        "display_order": 10,
+        "featured": True,
+        "published": True,
+    },
+    {
+        "title": "Forest-Guard: AI Forest Fire Monitoring",
+        "slug": "forest-guard-fire-monitoring",
+        "category": "ai_ml",
+        "short_description": "A forest fire monitoring concept combining fire and smoke detection, a monitoring dashboard and environmental data visualization.",
+        "description": "Forest-Guard explores how fire and smoke detection can feed a monitoring dashboard with environmental data visualization, alerts and logging.",
+        "technologies": ["Python", "Computer vision", "Data visualization", "REST API"],
+        "status": "prototype",
+        "implementation_status": [
+            {"label": "Fire and smoke detection", "state": "unverified"},
+            {"label": "Monitoring dashboard", "state": "unverified"},
+            {"label": "Environmental data", "state": "unverified", "note": "Mark as simulated if the sensor values are not real."},
+            {"label": "Alerts and logging", "state": "unverified"},
+            {"label": "Physical IoT integration", "state": "not_implemented", "note": "No physical sensors are connected."},
+        ],
+        "display_order": 20,
+        "featured": True,
+        "published": True,
+    },
+    {
+        "title": "Exam Cheating Detection",
+        "slug": "exam-cheating-detection",
+        "category": "computer_vision",
+        "short_description": "Computer vision experiments on exam-behavior data: dataset cleaning, class distribution analysis, model comparison and error analysis.",
+        "description": "A set of computer vision experiments that includes cleaning the dataset, analysing class distribution, comparing models and reviewing errors. The work is experimental and is not presented as production-ready.",
+        "technologies": ["Python", "TensorFlow", "CNN", "Video classification"],
+        "status": "experimental",
+        "implementation_status": [
+            {"label": "Dataset cleaning", "state": "unverified"},
+            {"label": "Model comparison", "state": "unverified"},
+            {"label": "Production use", "state": "not_implemented", "note": "Experimental work only."},
+        ],
+        "display_order": 30,
+        "featured": False,
+        "published": True,
+    },
+    {
+        "title": "Image Classification Experiments",
+        "slug": "image-classification-experiments",
+        "category": "computer_vision",
+        "short_description": "CNN and transfer-learning experiments on cat/dog and fire/no-fire image classification.",
+        "description": "Separate image classification experiments covering cat/dog and fire/no-fire datasets. They use CNNs and transfer learning with image preprocessing and model evaluation. Each experiment keeps its own results.",
+        "technologies": ["Python", "TensorFlow", "CNN", "Transfer learning", "Google Colab"],
+        "status": "experimental",
+        "implementation_status": [
+            {"label": "Cat/Dog classification", "state": "unverified"},
+            {"label": "Fire/NoFire classification", "state": "unverified"},
+        ],
+        "display_order": 40,
+        "featured": False,
+        "published": True,
+    },
+    {
+        "title": "FindIT: Lost and Found Web Application",
+        "slug": "findit-lost-and-found",
+        "category": "web",
+        "short_description": "A database-backed PHP web application for reporting, browsing and claiming lost items.",
+        "description": "FindIT is a PHP and database-backed web application for reporting and browsing lost and found items, with claim workflows and item management.",
+        "technologies": ["PHP", "MySQL", "JavaScript"],
+        "status": "prototype",
+        "implementation_status": [
+            {"label": "Item reporting and browsing", "state": "unverified"},
+            {"label": "Claim workflow", "state": "unverified"},
+            {"label": "Item management", "state": "unverified"},
+        ],
+        "display_order": 50,
+        "featured": False,
+        "published": True,
+    },
+]
