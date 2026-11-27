@@ -27,9 +27,6 @@ export default function AboutPage() {
         <section className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Kolom Kiri: Narasi & Tombol */}
           <div className="lg:col-span-7">
-            {/* Eyebrow Pill */}
-          
-
             {/* Judul & Tagline dengan Animasi Warna Full Kiri ke Kanan */}
             <div className="relative mt-5">
               <div
@@ -154,7 +151,6 @@ export default function AboutPage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-deep">Background</p>
               <h2 className="mt-1 font-display text-2xl font-bold text-navy sm:text-3xl">Education</h2>
             </div>
-        
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -170,10 +166,12 @@ export default function AboutPage() {
                     {/* Header Kartu: Logo Institusi + Period */}
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-powder bg-white p-2 shadow-sm">
-                        {showLogo ? (
-                          <img
+                        {showLogo && edu.logo ? (
+                          <Image
                             src={edu.logo}
                             alt={`Logo ${edu.institution}`}
+                            width={64}
+                            height={64}
                             onError={() =>
                               setFailedLogos((prev) => ({ ...prev, [edu.institution]: true }))
                             }

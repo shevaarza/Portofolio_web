@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Award, Calendar, CheckCircle2, ExternalLink, FileText, Maximize2, X } from "lucide-react";
 import PageIntro from "@/components/PageIntro";
 import { certifications, type Certification } from "@/data/certifications";
@@ -111,11 +112,12 @@ export default function ExperiencePage() {
                       </span>
                     </div>
                   ) : (
-                    <img
+                    <Image
                       src={encodeURI(cert.file)}
                       alt={cert.title}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition duration-300 group-hover:scale-105"
                     />
                   )}
 
@@ -230,10 +232,12 @@ export default function ExperiencePage() {
                   className="h-full w-full border-0"
                 />
               ) : (
-                <img
+                <Image
                   src={encodeURI(selectedCert.file)}
                   alt={selectedCert.title}
-                  className="h-full w-full object-contain p-3"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="object-contain p-3"
                 />
               )}
             </div>
