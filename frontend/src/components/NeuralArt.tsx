@@ -2,11 +2,12 @@ const LAYERS = [3, 5, 5, 2];
 const W = 480;
 const H = 400;
 const X = [60, 180, 300, 420];
+// One palette color per layer: input to output gets steadily deeper.
+const FILLS = ["#C6DBEF", "#9ECAE1", "#6BAED6", "#08519C"];
 
 const y = (layer: number, i: number) => {
   const n = LAYERS[layer] ?? 1;
-  const gap = 64;
-  return H / 2 + (i - (n - 1) / 2) * gap;
+  return H / 2 + (i - (n - 1) / 2) * 64;
 };
 
 /** Decorative feed-forward network. Purely illustrative; it shows no data. */
@@ -20,8 +21,8 @@ export default function NeuralArt() {
     }
   }
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full max-w-md" aria-hidden="true" focusable="false">
-      <g stroke="#4C8DFF" strokeOpacity="0.4" strokeWidth="1">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" aria-hidden="true" focusable="false">
+      <g stroke="#6BAED6" strokeOpacity="0.7" strokeWidth="1.25">
         {lines.map((ln) => (
           <line
             key={ln.key}
@@ -33,20 +34,17 @@ export default function NeuralArt() {
         ))}
       </g>
       {LAYERS.map((count, l) =>
-        Array.from({ length: count }, (_, i) => {
-          const output = l === LAYERS.length - 1;
-          return (
-            <circle
-              key={`${l}-${i}`}
-              cx={X[l]} cy={y(l, i)} r={output ? 11 : 8}
-              fill="#0A1224"
-              stroke={output ? "#33D6EE" : "#4C8DFF"}
-              strokeWidth="2"
-              className="net-node"
-              style={{ animationDelay: `${l * 0.35}s` }}
-            />
-          );
-        }),
+        Array.from({ length: count }, (_, i) => (
+          <circle
+            key={`${l}-${i}`}
+            cx={X[l]} cy={y(l, i)} r={l === LAYERS.length - 1 ? 13 : 10}
+            fill={FILLS[l]}
+            stroke="#0B2A4A"
+            strokeWidth="2"
+            className="net-node"
+            style={{ animationDelay: `${l * 0.35}s` }}
+          />
+        )),
       )}
     </svg>
   );
