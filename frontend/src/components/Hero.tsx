@@ -22,7 +22,9 @@ export default function Hero() {
               </a>
             )}
           </div>
-          <ProfileLinks className="mt-8" />
+          <div className="mt-8">
+            <ProfileLinks />
+          </div>
         </div>
 
         {/* Three stacked layers: a nod to the layers of a neural network */}
