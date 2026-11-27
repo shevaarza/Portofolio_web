@@ -5,13 +5,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        lav: "#EFF3FF",     // palette 1: page background
-        powder: "#C6DBEF",  // palette 2: borders, soft fills
-        sky: "#9ECAE1",     // palette 3: tags, secondary fills
-        steel: "#6BAED6",   // palette 4: accents, illustration
-        deep: "#08519C",    // derived (same blue family): buttons, links
-        navy: "#0B2A4A",    // derived: main text and dark surfaces
-        muted: "#3D5F80",   // derived: secondary text
+        // Palet baru
+        lav: "#EFF3FF",     // latar halaman
+        powder: "#C6DBEF",  // border, fill lembut
+        sky: "#9ECAE1",     // tag, fill sekunder
+        steel: "#6BAED6",   // aksen, ilustrasi
+        deep: "#08519C",    // tombol, link
+        navy: "#0B2A4A",    // teks utama, footer
+        muted: "#3D5F80",   // teks sekunder
+
+        // Alias sementara untuk nama lama, supaya file yang kamu edit
+        // sendiri (mis. halaman About dengan profile.jpg) tidak error.
+        // Hapus setelah semua file memakai nama baru.
+        ink: "#EFF3FF",
+        panel: "#FFFFFF",
+        line: "#C6DBEF",
+        mist: "#0B2A4A",
+        slate: "#3D5F80",
+        signal: "#08519C",
+        glow: "#08519C",
       },
       fontFamily: {
         display: ['"Sora Variable"', "system-ui", "sans-serif"],

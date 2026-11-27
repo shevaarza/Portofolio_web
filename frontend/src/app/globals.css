@@ -25,3 +25,20 @@
   .net-node, .stack-layer { animation: none; opacity: 1; }
   html { scroll-behavior: auto; }
 }
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradient-flow 5s ease infinite;
+}

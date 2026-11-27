@@ -13,7 +13,7 @@ export const skillGroups: SkillGroup[] = [
   { title: "Programming", skills: [{ name: "Python" }, { name: "JavaScript" }, { name: "SQL" }, { name: "PHP" }] },
   {
     title: "AI and machine learning",
-    skills: [{ name: "TensorFlow" }, { name: "scikit-learn" }, { name: "Neural networks" }, { name: "Classification" }, { name: "Model evaluation" }],
+    skills: [{ name: "TensorFlow" },{name:"Pytoarch"}, { name: "scikit-learn" }, { name: "Neural networks" }, { name: "Classification" }, { name: "Model evaluation" }],
   },
   {
     title: "Computer vision",
