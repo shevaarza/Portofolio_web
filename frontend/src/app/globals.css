@@ -10,35 +10,83 @@
   ::selection { background: #9ecae1; color: #0b2a4a; }
 }
 
-/* The network draws itself once on load, layer by layer. */
-.net-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: net-draw 1.1s ease-out forwards; }
-.net-node { opacity: 0; animation: net-appear 0.5s ease-out forwards; }
-@keyframes net-draw { to { stroke-dashoffset: 0; } }
-@keyframes net-appear { to { opacity: 1; } }
-
 /* Hero layers slide into place once. */
 .stack-layer { animation: stack-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes stack-in { from { opacity: 0; transform: translate(0, 0); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .net-line { animation: none; stroke-dashoffset: 0; }
-  .net-node, .stack-layer { animation: none; opacity: 1; }
-  html { scroll-behavior: auto; }
-}
-
+/* Animasi Gradient Text */
 @keyframes gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .animate-gradient-text {
   background-size: 200% 200%;
   animation: gradient-flow 5s ease infinite;
+}
+
+/* Animasi Neural Network & Floating Card */
+@keyframes net-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes net-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes net-ripple {
+  0% { transform: scale(0.9); opacity: 0.75; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes signal-flow {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.net-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: net-draw 1s ease-out forwards;
+}
+
+.net-signal {
+  stroke-dasharray: 0.18 0.82;
+  stroke-dashoffset: 1;
+  animation: signal-flow 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.net-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: net-pulse 2.8s ease-in-out infinite;
+}
+
+.net-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: net-ripple 2.8s ease-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+/* Aksesibilitas Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .net-line { animation: none; stroke-dashoffset: 0; }
+  .net-node, .net-signal, .net-ripple, .stack-layer, .animate-float-slow, .animate-gradient-text {
+    animation: none;
+    opacity: 1;
+  }
+  html { scroll-behavior: auto; }
 }

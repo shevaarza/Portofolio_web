@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NeuralArt from "@/components/NeuralArt";
 import ProfileLinks from "@/components/ProfileLinks";
 import { site } from "@/data/site";
 
@@ -34,9 +35,7 @@ export default function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Kolom Kiri: Headline Beranimasi & CTA */}
           <div className="lg:col-span-7">
-        
-
-            <div className="relative mt-6">
+            <div className="relative">
               {/* Aura lembut di belakang headline */}
               <div
                 aria-hidden="true"
@@ -77,9 +76,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Kolom Kanan: Kartu Ilustrasi Neural Network */}
+ {/* Kolom Kanan: Kartu Ilustrasi NeuralArt Beranimasi */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md">
+            <div className="animate-float-slow relative mx-auto max-w-md">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl bg-steel/60"
@@ -88,73 +87,8 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="absolute -bottom-2 -right-2 h-full w-full rounded-3xl bg-sky/70"
               />
-              <div className="relative flex aspect-[4/3] items-center justify-center rounded-3xl border border-powder bg-white p-8 shadow-xl shadow-deep/10">
-                <svg
-                  viewBox="0 0 320 220"
-                  className="h-full w-full"
-                  fill="none"
-                  aria-label="Neural network architecture diagram"
-                >
-                  {/* Connections Layer 1 -> 2 */}
-                  {[45, 110, 175].map((y1) =>
-                    [30, 83, 137, 190].map((y2) => (
-                      <line
-                        key={`1-${y1}-${y2}`}
-                        x1="45"
-                        y1={y1}
-                        x2="125"
-                        y2={y2}
-                        stroke="#9ECAE1"
-                        strokeWidth="1.2"
-                      />
-                    ))
-                  )}
-                  {/* Connections Layer 2 -> 3 */}
-                  {[30, 83, 137, 190].map((y1) =>
-                    [30, 83, 137, 190].map((y2) => (
-                      <line
-                        key={`2-${y1}-${y2}`}
-                        x1="125"
-                        y1={y1}
-                        x2="205"
-                        y2={y2}
-                        stroke="#9ECAE1"
-                        strokeWidth="1.2"
-                      />
-                    ))
-                  )}
-                  {/* Connections Layer 3 -> 4 */}
-                  {[30, 83, 137, 190].map((y1) =>
-                    [78, 142].map((y2) => (
-                      <line
-                        key={`3-${y1}-${y2}`}
-                        x1="205"
-                        y1={y1}
-                        x2="280"
-                        y2={y2}
-                        stroke="#6BAED6"
-                        strokeWidth="1.3"
-                      />
-                    ))
-                  )}
-
-                  {/* Input Layer Nodes */}
-                  {[45, 110, 175].map((cy) => (
-                    <circle key={`n1-${cy}`} cx="45" cy={cy} r="9" fill="#C6DBEF" stroke="#0B2A4A" strokeWidth="1.8" />
-                  ))}
-                  {/* Hidden Layer 1 Nodes */}
-                  {[30, 83, 137, 190].map((cy) => (
-                    <circle key={`n2-${cy}`} cx="125" cy={cy} r="9" fill="#9ECAE1" stroke="#0B2A4A" strokeWidth="1.8" />
-                  ))}
-                  {/* Hidden Layer 2 Nodes */}
-                  {[30, 83, 137, 190].map((cy) => (
-                    <circle key={`n3-${cy}`} cx="205" cy={cy} r="9" fill="#6BAED6" stroke="#0B2A4A" strokeWidth="1.8" />
-                  ))}
-                  {/* Output Layer Nodes */}
-                  {[78, 142].map((cy) => (
-                    <circle key={`n4-${cy}`} cx="280" cy={cy} r="10" fill="#08519C" stroke="#0B2A4A" strokeWidth="1.8" />
-                  ))}
-                </svg>
+              <div className="relative flex items-center justify-center rounded-3xl border border-powder bg-white p-6 shadow-xl shadow-deep/10">
+                <NeuralArt />
               </div>
             </div>
           </div>
